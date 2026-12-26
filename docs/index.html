@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Heimi Network Technology Co., Limited provides international trade and digital services for global markets." />
+    <meta name="theme-color" content="#e8f0e8" />
+    <title>Heimi Network Technology Co., Limited</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+      :root {
+        --ink: #15251e;
+        --muted: #5f7167;
+        --paper: #f7f6f0;
+        --wash: #e8f0e8;
+        --line: #cad8cd;
+        --green: #176c4a;
+        --green-dark: #104632;
+        --coral: #ef735c;
+        --mono: "DM Mono", ui-monospace, monospace;
+        --sans: "Manrope", ui-sans-serif, sans-serif;
+      }
+
+      * { box-sizing: border-box; }
+
+      html { scroll-behavior: smooth; }
+
+      body {
+        min-width: 320px;
+        margin: 0;
+        background:
+          linear-gradient(90deg, rgba(23, 108, 74, 0.055) 1px, transparent 1px),
+          linear-gradient(rgba(23, 108, 74, 0.055) 1px, transparent 1px),
+          var(--paper);
+        background-size: 42px 42px;
+        color: var(--ink);
+        font-family: var(--sans);
+      }
+
+      a { color: inherit; }
+
+      .page {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 26px 0 22px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        font-family: var(--mono);
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: -0.05em;
+        text-transform: uppercase;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 29px;
+        height: 29px;
+        place-items: center;
+        background: var(--green);
+        color: white;
+        font-family: var(--sans);
+        font-size: 17px;
+        font-weight: 800;
+        transform: rotate(-8deg);
+      }
+
+      .topbar a:not(.brand) {
+        color: var(--green-dark);
+        font-family: var(--mono);
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      .topbar a:not(.brand):hover { text-decoration: underline; }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 520px;
+        padding: clamp(34px, 7vw, 84px);
+        background: var(--green-dark);
+        color: #f7f6f0;
+      }
+
+      .hero::before {
+        position: absolute;
+        top: -150px;
+        right: -120px;
+        width: min(54vw, 610px);
+        aspect-ratio: 1;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 50%;
+        box-shadow: 0 0 0 50px rgba(255, 255, 255, 0.035), 0 0 0 100px rgba(255, 255, 255, 0.025);
+        content: "";
+      }
+
+      .hero::after {
+        position: absolute;
+        right: 8%;
+        bottom: -70px;
+        width: 180px;
+        height: 180px;
+        background: var(--coral);
+        content: "";
+        transform: rotate(23deg);
+      }
+
+      .eyebrow {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0 0 28px;
+        color: #bad3c4;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        width: 8px;
+        height: 8px;
+        background: var(--coral);
+        content: "";
+      }
+
+      h1 {
+        position: relative;
+        z-index: 1;
+        max-width: 790px;
+        margin: 0;
+        font-size: clamp(42px, 6.2vw, 84px);
+        font-weight: 700;
+        letter-spacing: -0.07em;
+        line-height: 0.97;
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        max-width: 520px;
+        margin: 32px 0 0;
+        color: #d0ded5;
+        font-size: 17px;
+        line-height: 1.65;
+      }
+
+      .hero-meta {
+        position: absolute;
+        z-index: 2;
+        right: clamp(26px, 5vw, 70px);
+        bottom: 30px;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 9px 12px;
+        background: rgba(16, 70, 50, 0.82);
+        color: #f7f6f0;
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+      }
+
+      .hero-meta::before {
+        width: 30px;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      .intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+        gap: clamp(35px, 9vw, 140px);
+        padding: clamp(66px, 10vw, 128px) clamp(4px, 4vw, 52px);
+      }
+
+      .section-label {
+        margin: 5px 0 0;
+        color: var(--green);
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        max-width: 620px;
+        margin: 0;
+        font-size: clamp(29px, 4vw, 51px);
+        font-weight: 700;
+        letter-spacing: -0.065em;
+        line-height: 1.06;
+      }
+
+      .intro-copy {
+        max-width: 390px;
+        margin: 7px 0 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.75;
+      }
+
+      .services {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+      }
+
+      .service {
+        min-height: 260px;
+        padding: 30px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: rgba(247, 246, 240, 0.78);
+      }
+
+      .service:nth-child(2) { background: var(--wash); }
+      .service:nth-child(3) { background: #f8e7df; }
+
+      .service-index {
+        display: block;
+        margin-bottom: 56px;
+        color: var(--green);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+
+      .service h3 {
+        margin: 0 0 11px;
+        font-size: 22px;
+        letter-spacing: -0.045em;
+      }
+
+      .service p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.65;
+      }
+
+      .contact {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 30px;
+        margin: clamp(65px, 9vw, 110px) 0 0;
+        padding: clamp(35px, 5vw, 66px);
+        background: #f0efea;
+        border: 1px solid var(--line);
+      }
+
+      .contact h2 { font-size: clamp(30px, 4vw, 48px); }
+
+      .contact-copy {
+        max-width: 430px;
+        margin: 18px 0 0;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .email {
+        display: inline-flex;
+        align-items: center;
+        min-height: 64px;
+        margin-top: 36px;
+        padding: 13px 20px;
+        background: var(--green);
+        color: white;
+        font-family: var(--mono);
+        font-size: clamp(13px, 2vw, 16px);
+        text-decoration: none;
+      }
+
+      .email:hover { background: var(--green-dark); }
+
+      .contact-details {
+        align-self: end;
+        padding-bottom: 4px;
+      }
+
+      .contact-details p {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .contact-details strong {
+        display: block;
+        margin-bottom: 3px;
+        color: var(--ink);
+        font-family: var(--mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 26px 0 34px;
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .footer-links { display: flex; gap: 18px; }
+      .footer-links a { text-decoration: none; }
+      .footer-links a:hover { color: var(--green); text-decoration: underline; }
+
+      @media (max-width: 700px) {
+        .page { width: min(100% - 28px, 1180px); }
+        .topbar { padding: 18px 0; }
+        .hero { min-height: 490px; padding: 40px 26px; }
+        .hero::before { width: 310px; top: -105px; right: -132px; }
+        .hero::after { right: -42px; width: 130px; height: 130px; }
+        .intro, .contact { grid-template-columns: 1fr; }
+        .intro { gap: 22px; padding: 72px 8px; }
+        .services { grid-template-columns: 1fr; }
+        .service { min-height: 205px; }
+        .service-index { margin-bottom: 32px; }
+        .contact { margin-top: 58px; }
+        footer { flex-direction: column; padding-bottom: 25px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Heimi Network Technology Co., Limited home"><span class="brand-mark">H</span> Heimi Network</a>
+        <a href="mailto:service@taluim.cc">Contact us</a>
+      </header>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">International trade &amp; digital services</p>
+        <h1 id="hero-title">Built for business beyond borders.</h1>
+        <p class="hero-copy">
+          Heimi Network Technology Co., Limited supports international markets through thoughtful trade operations and practical digital services.
+        </p>
+        <p class="hero-meta">Global outlook / local care</p>
+      </section>
+
+      <section class="intro" aria-labelledby="about-title">
+        <p class="section-label">About the company</p>
+        <div>
+          <h2 id="about-title">A focused partner for cross-border business and digital growth.</h2>
+          <p class="intro-copy">
+            We work across international trade and online services, bringing clear communication, dependable operations, and a long-term perspective to every market we serve.
+          </p>
+          <p class="intro-copy">
+            The company operates <a href="https://taluim.cc">taluim.cc</a> as its official website.
+          </p>
+        </div>
+      </section>
+
+      <section class="services" aria-label="Our areas of work">
+        <article class="service">
+          <span class="service-index">01 / TRADE</span>
+          <h3>International trade</h3>
+          <p>Cross-border business support shaped around reliable coordination and global market needs.</p>
+        </article>
+        <article class="service">
+          <span class="service-index">02 / DIGITAL</span>
+          <h3>Digital services</h3>
+          <p>Digital products and online services designed for practical, international use.</p>
+        </article>
+        <article class="service">
+          <span class="service-index">03 / SUPPORT</span>
+          <h3>Long-term service</h3>
+          <p>Clear channels for enquiries, support, and responsible ongoing communication.</p>
+        </article>
+      </section>
+
+      <section class="contact" aria-labelledby="contact-title">
+        <div>
+          <p class="section-label">Get in touch</p>
+          <h2 id="contact-title">Let&apos;s start a conversation.</h2>
+          <p class="contact-copy">
+            For business, service, privacy, or general enquiries, contact our team by email.
+          </p>
+          <a class="email" href="mailto:service@taluim.cc">service@taluim.cc</a>
+        </div>
+        <div class="contact-details">
+          <p>
+            <strong>Availability</strong>
+            International enquiries are handled in English.
+          </p>
+          <p>
+            <strong>Online services</strong>
+            <a href="privacy.html">Privacy policy</a><br />
+            <a href="support.html">Support</a>
+          </p>
+        </div>
+      </section>
+
+      <footer>
+        <span>&copy; 2026 Heimi Network Technology Co., Limited. All rights reserved.</span>
+        <nav class="footer-links" aria-label="Legal links">
+          <a href="privacy.html">Privacy</a>
+          <a href="support.html">Support</a>
+        </nav>
+      </footer>
+    </main>
+  </body>
+</html>
